@@ -20,12 +20,12 @@ jobs:
       - name: Compile with pdfLaTeX (latexmk)
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: Collatz-Restatement.tex
+          root_file: handziuk-collatz-diophantine.tex
           working_directory: paper
 
       - name: LaTeX warnings
         run: |
-          if grep -nE "Warning|undefined" paper/Collatz-Restatement.log; then
+          if grep -nE "Warning|undefined" paper/handziuk-collatz-diophantine.log; then
             echo "::warning::The LaTeX log contains warnings (see above)."
           else
             echo "No LaTeX warnings."
@@ -33,5 +33,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Collatz-Restatement-pdf
-          path: paper/Collatz-Restatement.pdf
+          name: handziuk-collatz-diophantine-pdf
+          path: paper/handziuk-collatz-diophantine.pdf
