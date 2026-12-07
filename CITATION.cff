@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: "Handziuk"
     given-names: "Ihor"
+    orcid: "https://orcid.org/0009-0003-4846-0022"
 repository-code: "https://github.com/IhorHandziuk/collatz-diophantine"
 license: Apache-2.0
 abstract: >-
@@ -30,6 +31,7 @@ preferred-citation:
   authors:
     - family-names: "Handziuk"
       given-names: "Ihor"
+      orcid: "https://orcid.org/0009-0003-4846-0022"
   year: 2026
   status: preprint
   url: "https://github.com/IhorHandziuk/collatz-diophantine/blob/main/paper/handziuk-collatz-diophantine.pdf"
