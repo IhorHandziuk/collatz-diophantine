@@ -13,7 +13,10 @@ abstract: >-
   parameter tuple yields a positive integer that reaches 1, distinct tuples yield
   distinct integers, and every integer other than a power of 2 that reaches 1 is
   obtained, so that the Collatz conjecture is equivalent to the solvability of an
-  exponential Diophantine equation, with a unique solution.
+  exponential Diophantine equation, with a unique solution. The Lean code was
+  generated with AI assistants (GitHub Copilot, principally with Claude Opus 5.5
+  by Anthropic), as stated in the paper's Acknowledgment; every proof is checked
+  by Lean's kernel and uses only Lean's standard axioms.
 keywords:
   - Collatz conjecture
   - 3x+1 problem
