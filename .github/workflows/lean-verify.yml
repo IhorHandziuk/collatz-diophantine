@@ -1,0 +1,42 @@
+# Builds the library CollatzFormal from a clean checkout (prebuilt Mathlib from its cache), prints
+# the axiom audit (CollatzFormal/Check.lean), and re-checks every module of the formalization of
+# the paper "The Collatz conjecture as an exponential Diophantine equation with a recursively
+# defined exponent" with Lean's kernel replay tool `leanchecker`.
+name: Lean verification
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (lake exe cache get, lake build)
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+
+      - name: Axioms of the main results
+        run: lake env lean CollatzFormal/Check.lean
+
+      # Second opinion: replay every module through Lean's kernel again.
+      # Informational only (the build above already type-checks everything with the kernel).
+      - name: Kernel re-check with leanchecker (informational)
+        continue-on-error: true
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          ulimit -s unlimited || true
+          for m in Defs Basic Main Faithful Check; do
+            echo "== leanchecker CollatzFormal.$m"
+            lake env leanchecker CollatzFormal.$m || { echo "leanchecker exit code $? on CollatzFormal.$m"; exit 1; }
+          done

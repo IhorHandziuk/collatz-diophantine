@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite the paper below."
+title: "collatz-diophantine: Lean 4 formalization of the Collatz conjecture as an exponential Diophantine equation"
+type: software
+authors:
+  - family-names: "Handziuk"
+    given-names: "Ihor"
+repository-code: "https://github.com/IhorHandziuk/collatz-diophantine"
+license: Apache-2.0
+abstract: >-
+  Lean 4 and Mathlib formalization of the paper "The Collatz conjecture as an
+  exponential Diophantine equation with a recursively defined exponent": every
+  parameter tuple yields a positive integer that reaches 1, distinct tuples yield
+  distinct integers, and every integer other than a power of 2 that reaches 1 is
+  obtained, so that the Collatz conjecture is equivalent to the solvability of an
+  exponential Diophantine equation, with a unique solution.
+keywords:
+  - Collatz conjecture
+  - 3x+1 problem
+  - exponential Diophantine equation
+  - Lean 4
+  - Mathlib
+  - formal verification
+preferred-citation:
+  type: article
+  title: "The Collatz conjecture as an exponential Diophantine equation with a recursively defined exponent"
+  authors:
+    - family-names: "Handziuk"
+      given-names: "Ihor"
+  year: 2026
+  status: preprint
+  url: "https://github.com/IhorHandziuk/collatz-diophantine/blob/main/paper/Collatz-Restatement.pdf"

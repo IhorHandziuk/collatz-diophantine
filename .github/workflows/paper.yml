@@ -1,0 +1,37 @@
+# Compiles the restatement paper with pdfLaTeX (arXiv's default engine), reports LaTeX warnings,
+# and uploads the PDF as a build artifact.
+name: Paper
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["paper/**", ".github/workflows/paper.yml"]
+  pull_request:
+    branches: ["main"]
+    paths: ["paper/**", ".github/workflows/paper.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile with pdfLaTeX (latexmk)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: Collatz-Restatement.tex
+          working_directory: paper
+
+      - name: LaTeX warnings
+        run: |
+          if grep -nE "Warning|undefined" paper/Collatz-Restatement.log; then
+            echo "::warning::The LaTeX log contains warnings (see above)."
+          else
+            echo "No LaTeX warnings."
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Collatz-Restatement-pdf
+          path: paper/Collatz-Restatement.pdf

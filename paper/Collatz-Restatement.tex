@@ -1,0 +1,241 @@
+\documentclass{amsart}
+\usepackage{amsfonts}
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\Urlmuskip=0mu plus 1mu
+\emergencystretch=1em
+\usepackage{tikz}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\numberwithin{equation}{section}
+\newcommand{\Col}{\mathrm{Col}}
+\newcommand{\FC}{F_{\mathrm{Col}}}
+
+\title[The Collatz conjecture as an exponential Diophantine equation]{The Collatz conjecture as an\\ exponential Diophantine equation\\ with a recursively defined exponent}
+\author{Ihor Handziuk}
+\address{Independent researcher}
+\email{ih.handziuk@gmail.com}
+\subjclass[2020]{Primary 11B83; Secondary 11D61, 11A07}
+\keywords{Collatz conjecture, $3x+1$ problem, exponential Diophantine equation, inverse iterates, Collatz graph}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We give a bijective parametrization of the positive integers that reach $1$ under the Collatz map, other than the powers of $2$, by a formula in powers of $2$ and $3$ with a recursively defined exponent, in which every tuple of parameters yields a valid positive integer. The formula is $\FC(p,s_1,\ldots,s_n)=\bigl(2^{s_n+2h}-\sum_{i=0}^{n-1}3^i2^{s_n-s_i}\bigr)/3^n$ for natural numbers $p,s_1,\ldots,s_n$ with $0=s_0<s_1<\ldots<s_{n-1}\le s_n$, where $h=3^{n-1}p+h_0$ and $h_0$ is given by a recurrence that only uses the residues modulo $3$ of values of $\FC$ at shorter tuples and the parities of the $s_i$. No non-integer values have to be filtered out and no congruence has to be solved as a whole. Consequently, the Collatz conjecture is equivalent to the solvability of the exponential Diophantine equation $3^nc+\sum_{i=0}^{n-1}3^i2^{s_n-s_i}=2^{s_n+2h}$ for every positive integer $c$ that is not a power of $2$, and the solution is then unique. Goodwin, noting that computing this exponent directly is related to the discrete logarithm problem, was motivated to consider a recursive definition; our recurrence provides one.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+It is well known that the integers that reach $1$ under the Collatz map can be written explicitly in terms of powers of $2$ and $3$ (see Section~\ref{sec:previous}). In such a representation the exponent of the leading power of $2$ is restricted by a congruence modulo a power of $3$, and computing it amounts to a discrete logarithm~\cite[Thm.~4]{DP} (Remark~\ref{rem:dlog}). In this paper we define this exponent by a recurrence that needs only residues modulo $3$, and obtain a function $\FC$ that returns a positive integer reaching $1$ for every tuple of parameters, takes distinct values at distinct tuples, and takes every value that reaches $1$ except the powers of $2$ (Theorems~\ref{thm:sound} and~\ref{thm:complete}).
+
+\subsection{Statement of main result.}
+Let $\mathbb{N}:=\{0,1,2,\ldots\}$ denote the natural numbers, and ${\mathbb{N}+1}:=\{1,2,3,\ldots\}$ the positive integers. Let $\Col(c):=c/2$ for even $c$ and $\Col(c):=3c+1$ for odd $c\in{\mathbb{N}+1}$; we say that $c$ \emph{reaches} $1$ if $\Col^k(c)=1$ for some $k\in\mathbb{N}$. The Collatz conjecture states that every $c\in{\mathbb{N}+1}$ reaches $1$. For $n\in{\mathbb{N}+1}$ let $P_n$ be the set of tuples $(p,s_1,\ldots,s_n)\in\mathbb{N}^{n+1}$ such that $s_{i-1}<s_i$ for $1\le i<n$ and $s_{n-1}\le s_n$, where $s_0:=0$; thus $P_1=\mathbb{N}^2$ and, for $n\ge2$, $0<s_1<\ldots<s_{n-1}\le s_n$.
+Define the Collatz function $\FC\colon \bigcup_{n\ge1}P_n \rightarrow {\mathbb{N}+1}$ as
+\begin{equation}\label{eq:FCol}
+\FC(p,s_1,\ldots,s_n) := \frac{2^{s_n + 2(q_1 + 3^{n-1}p + \sum_{i=2}^{n} q_i3^{i-2})} - \sum_{i=0}^{n-1} 3^{i}2^{s_n-s_i}}{3^n},
+\end{equation}
+where $q_1:=2$ and the values of $q_2,\ldots,q_n$ are defined by the recurrence relation
+\begin{equation}\label{eq:q}
+q_k :=
+\begin{cases}
+    0, & \text{if } \FC(0,s_1,\ldots,s_{k-1}) \equiv 1 \bmod 3, \\
+    1, & \text{if } \FC(0,s_1,\ldots,s_{k-1}) \equiv 0 \bmod 3 \text{ and } s_{k-1} \equiv 0 \bmod 2, \\
+       & \text{or } \FC(0,s_1,\ldots,s_{k-1}) \equiv 2 \bmod 3 \text{ and } s_{k-1} \equiv 1 \bmod 2, \\
+    2, & \text{otherwise},
+\end{cases}
+\end{equation}
+for $2\le k\le n$. As $(0,s_1,\ldots,s_{k-1})\in P_{k-1}$ and $\FC(0,s_1,\ldots,s_{k-1})$ involves only $q_1,\ldots,q_{k-1}$, \eqref{eq:q} defines $q_2,\ldots,q_n$ one after another, and $q_k$ depends on $s_1,\ldots,s_{k-1}$ only. We write $h:=q_1+3^{n-1}p+\sum_{i=2}^n q_i3^{i-2}$ for the exponent in \eqref{eq:FCol}. Since $q_k\in\{0,1,2\}$, the numbers $q_2,\ldots,q_n$ are the last $n-1$ digits of $h-2$ in base $3$, and the remaining digits are those of $p$.
+
+\begin{remark}\label{rem:orbit}
+The proof that $\FC$ only produces positive integers, so that the residues in \eqref{eq:q} make sense, is given in Section~\ref{sec:proofs}, where \eqref{eq:q} and the integrality of $\FC$ are established together by induction on $n+s_n$; until then, statements about $\FC(p,s_1,\ldots,s_n)$ tacitly assume that the values $q_k$ involved are defined. The proof of Theorem~\ref{thm:sound}, in which each step removes one halving or one odd step, also shows that the orbit of $c=\FC(p,s_1,\ldots,s_n)$ reaches the power $2^{2h}$ after exactly $n$ odd terms $x_n,\ldots,x_1$ (in this order) and $s_n$ halvings, $s_i$ being the total number of halvings that follow $x_{i+1}$: $c=2^{s_n-s_{n-1}}x_n$, $3x_{i+1}+1=2^{s_i-s_{i-1}}x_i$ for $1\le i<n$, and $3x_1+1=2^{2h}$.
+\end{remark}
+
+For example, $\FC(p,0)=(2^{2(p+2)}-1)/3$ gives $5,21,85,\ldots$ For $(p,s_1,s_2,s_3)=(0,1,2,2)$ we get $q_2=0$ from $\FC(0,1)=10\equiv1$, and $q_3=1$ from $\FC(0,1,2)=6\equiv0$, $s_2\equiv0 \pmod 2$; so $h=2+0+3=5$ and $\FC(0,1,2,2)=(2^{12}-2^2-3\cdot2-9)/27=151$. Indeed, $151\to454\to227\to682\to341\to1024=2^{2\cdot5}$.
+
+\begin{conjecture}[Diophantine Collatz conjecture]
+\label{conjecture:CollatzFunction}
+For all $c \in {\mathbb{N}+1}$ that are not powers of $2$ there exist $n\in{\mathbb{N}+1}$ and $(p,s_1,\ldots,s_n)\in P_n$ such that $c = \FC(p,s_1,\ldots,s_n)$, i.e.
+\[
+3^n c+\sum_{i=0}^{n-1} 3^{i}2^{s_n-s_i}=2^{s_n + 2(q_1 + 3^{n-1}p + \sum_{i=2}^{n} q_i3^{i-2})}.
+\]
+\end{conjecture}
+\begin{theorem}\label{thm:main}
+The Collatz conjecture is equivalent to Conjecture~\ref{conjecture:CollatzFunction}. Moreover, the values $n,p,s_1,\ldots,s_n$ in Conjecture~\ref{conjecture:CollatzFunction}, when they exist, are unique.
+\end{theorem}
+Thus every parameter tuple produces a valid positive integer, distinct tuples produce distinct integers, and the integers produced are exactly the integers other than powers of $2$ that reach $1$.
+
+\subsection{Relation to previous work.}\label{sec:previous}
+With $a_j:=s_n-s_{n-1-j}$ for $0\le j<n$ and $a_n:=s_n+2h$, \eqref{eq:FCol} reads $c=\bigl(2^{a_n}-\sum_{j=0}^{n-1}2^{a_j}3^{n-1-j}\bigr)/3^n$ with $0\le a_0<a_1<\ldots<a_n$. This is the representation of the integers reaching $1$ due to B\"ohm and Sontacchi~\cite[Prop.~7]{BS} and Crandall~\cite[\S4]{Cr}, rederived by Wirsching~\cite{Wi96,Wi98}, Andrei, Kudlek and Niculescu~\cite{AKN} and Amig\'o~\cite{Am} (see also~\cite{Be}, and~\cite{La,LaB1,LaB2} for general references), through which the Collatz conjecture becomes a statement about the solvability of exponential Diophantine equations~\cite{Am,BMS,Go}. For an arbitrary increasing exponent vector this expression is in general not an integer.
+
+Goodwin~\cite[Thm.~2]{Go} obtains just the integer solutions: the number of halvings between the last odd term and $1$ (here $2h$) is the smallest positive solution of a congruence modulo a power of $3$ plus a free multiple of its period. He notes that computing the smallest solution is related to the discrete logarithm problem, and is therefore ``motivated to consider a recursive definition'' (of what he calls the mixing property) that generates the sets of level $n+1$ from the primitive seeds of level $n$, leaving its completion to the reader~\cite[\S6]{Go}. The modified Collatz graph of Section~\ref{sec:approach} with the recurrence \eqref{eq:q} provides a recursive definition of this kind: every node of the next level arises from a node of the previous one by a doubling or by the substitution $p\mapsto 3p+q_{n+1}$, and the digits $q_2,\ldots,q_n$ of $h-2$ are produced one at a time, each from a residue modulo $3$ of a value computed before it. Thus no tuple has to be filtered out and no congruence has to be solved as a whole (Remark~\ref{rem:dlog}). Daudin and Pierre~\cite[Thms.~2--4]{DP} proved that, for odd $c$, the other exponents can be chosen freely and $2h$ is then unique modulo $2\cdot3^{n-1}$, being given by a discrete logarithm modulo $3^n$; the recurrence \eqref{eq:q} produces this value digit by digit. A description of the odd integers with a given number of odd steps by recursively defined residue conditions of a different kind is due to Colussi~\cite{Co}.
+
+The digits $q_k$ also appear, in a different language, in Tao's work on the Collatz map~\cite{Ta}. Suppose, as in the usual heuristic (cf.~\cite[\S3]{Cr}), that the gaps $s_i-s_{i-1}$, $1\le i<n$, are independent random variables with $\mathbb{P}(s_i-s_{i-1}=r)=2^{-r}$ for $r\in{\mathbb{N}+1}$. Then, by~\cite[(1.29)]{Ta}, the residue $\sum_{i=0}^{n-1}3^i2^{-s_i}\bmod 3^n$, which determines $h$ modulo $3^{n-1}$ (Remark~\ref{rem:dlog}), has the same distribution as $1+3\,\mathrm{Syrac}(\mathbb{Z}/3^{n-1}\mathbb{Z})$, where $\mathrm{Syrac}$ is Tao's Syracuse random variable. Moreover, for each $j<n$ this residue modulo $3^{j+1}$ and the digits $q_2,\ldots,q_{j+1}$ determine each other, because $4$ has order $3^j$ modulo $3^{j+1}$ (Lemma~\ref{lem:div}). A key step in Tao's proof that almost all Collatz orbits attain almost bounded values is that $\mathrm{Syrac}$ is close to uniformly distributed at fine $3$-adic scales~\cite[Prop.~1.14]{Ta}. In the notation of this paper, this is a statement about the distribution of the digits $q_k$.
+
+\section{Approach}\label{sec:approach}
+
+\subsection{Modified Collatz graph.}
+The orbits of the Collatz map are very irregular: for example, $27$ needs $111$ steps to reach $1$, while $28$ needs $18$. Instead of following individual numbers, we therefore build a modified version of the Collatz graph whose nodes are sets of numbers: all numbers in one node reach a power of $2$ through the same sequence of halvings and odd steps (Remark~\ref{rem:orbit}).
+As the first node in the graph (\emph{root node}), we select numbers of the form $2^p, p \in \mathbb{N}$. These numbers are guaranteed to satisfy the Collatz conjecture, as $\Col^p(2^p) = 1$. Next, we find the set of numbers that have the form $2^p$ after one Collatz iteration. For this, we define two inverse Collatz maps: ${\Col^{-1}}_{even}(c) := 2c$ and
+\[
+{\Col^{-1}}_{odd}(c) :=
+\begin{cases}
+    \frac{c-1}{3}, & \text{if } \frac{c-1}{3} \in {\mathbb{N}+1} \text{ is odd, i.e. } c\equiv 4 \bmod 6, \\
+    \text{undefined}, & \text{otherwise},
+\end{cases}
+\]
+which give all preimages of $c$ under $\Col$. It is easy to see that with multiplying by 2 we do not leave the set defined by the root node (as $2 \cdot 2^p = 2^{p+1}$). Next, we examine under what circumstances the transformation $2^p \rightarrow \frac{2^p-1}{3}$ returns positive integers.
+\begin{lemma}\label{lem:even}
+$2^p - 1 \equiv 0 \pmod 3 \iff p$ is even. Consequently, $\frac{2^p-1}{3} \in {\mathbb{N}+1} \iff p = 2k, k \in {\mathbb{N}+1}$, and then $\frac{2^p-1}{3}$ is odd.
+\end{lemma}
+\begin{proof}
+We show by induction on $p$ that $2^p-1\equiv0$ for even $p$ and $2^p-1\equiv1 \pmod 3$ for odd $p$. For $p=0,1$ we have $2^0-1=0$ and $2^1-1=1$, and the step from $p$ to $p+2$ follows from $2^{p+2}-1=4(2^p-1)+3\equiv 2^p-1 \pmod 3$. Finally, $\frac{2^p-1}{3}$ is positive iff $p>0$, and it is odd as $2^p-1$ is odd.
+\end{proof}
+We define the \emph{left child node} of a given node $V$ as the set $U:=\{{\Col^{-1}}_{even}(v):v\in V\}$, and the \emph{right child node} of $V$ as the set $W$ of the defined values ${\Col^{-1}}_{odd}(v)$, $v\in V$; so $\Col$ maps $U$ and $W$ into $V$.
+For the root node, the left child node is (up to the number $1$) the root node itself, and by Lemma~\ref{lem:even} the right child node consists of the numbers $\frac{2^{2k}-1}{3}$, $k\in{\mathbb{N}+1}$. As $\frac{2^2-1}{3}=1$ already belongs to the root node (this is the trivial cycle $1\to4\to2\to1$), we take the right child node of the root node to be the set of numbers of the form $\frac{2^{2(p + 2)} - 1}{3}$, $p\in\mathbb{N}$ (Figure~\ref{fig:tree}).
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=-1cm,>=stealth,
+  every node/.style={font=\scriptsize,align=center,inner sep=1.5pt},
+  lab/.style={font=\tiny,above,sloped,midway}]
+  \node (root) at (0,0) {$\{2^p\}$};
+  \node (r)  at (2.5,1.1) {$\FC(p,0)$\\$5,21,\ldots$};
+  \node (l1) at (2.5,2.2) {$\FC(p,1)$\\$10,42,\ldots$};
+  \node (l2) at (2.5,3.3) {$\FC(p,2)$\\$20,84,\ldots$};
+  \node (l3) at (2.5,4.4) {$\FC(p,3)$\\$40,168,\ldots$};
+  \node (b)  at (5.0,4.4) {$\FC(p,2,2)$\\$113,7281,\ldots$};
+  \node (c)  at (5.0,5.5) {$\FC(p,3,3)$\\$13,909,\ldots$};
+  \node (a)  at (7.5,3.3) {$\FC(p,1,1)$\\$3,227,\ldots$};
+  \node (a1) at (7.5,4.4) {$\FC(p,1,2)$\\$6,454,\ldots$};
+  \node (a2) at (10.0,5.5) {$\FC(p,1,2,2)$\\$151,\ldots$};
+  \draw[->] (root) to[out=200,in=160,looseness=6] (root);
+  \draw[->] (root) -- (r);
+  \draw[->] (r) -- (l1); \draw[->] (l1) -- (l2); \draw[->] (l2) -- (l3); \draw[->] (a) -- (a1);
+  \draw[->] (l1) -- node[lab]{$q_2=0$} (a);
+  \draw[->] (l2) -- node[lab]{$q_2=2$} (b);
+  \draw[->] (l3) -- node[lab]{$q_2=0$} (c);
+  \draw[->] (a1) -- node[lab]{$q_3=1$} (a2);
+\end{tikzpicture}
+\caption{Root node of the modified Collatz graph and some of its descendants. Vertical edges lead to left child nodes, slanted edges to right child nodes; each node is the set $\{\FC(p,s_1,\ldots,s_n):p\in\mathbb{N}\}$, shown by its smallest numbers.}
+\label{fig:tree}
+\end{figure}
+
+Next, we analyze the following iterations of ${\Col^{-1}}_{even}$ and ${\Col^{-1}}_{odd}$. We say that a node \emph{has} a left (or right) child node if that child node defines a non-empty set of numbers. The node with numbers $\frac{2^{2(p + 2)} - 1}{3}$ has a left child node with numbers $\frac{2(2^{2(p + 2)} - 1)}{3}$. In general, every node (except for the root node) has a distinct left child node. These nodes always contain the set of numbers from the parent node multiplied by 2.
+Forming the right child nodes is not as straightforward. First, if a node itself is a right child, then it does not have a right child node: its numbers are odd, and it is impossible to have 2 consecutive direct Collatz iterations of the type $c \rightarrow 3c + 1$ (as the first iteration will always produce an even number). Next, we note that we cannot form a set of numbers for a right child node by applying ${\Col^{-1}}_{odd}$ to \emph{all} the numbers from parent node, as this would sometimes generate fractional numbers. To address this issue, we apply the transformation $\phi_q f(p):=f(3p+q)$, $q\in\{0,1,2\}$, to the function $f$ denoting parent node's set of numbers $\{f(p):p\in\mathbb{N}\}$, so that only the subset that generates positive integers under ${\Col^{-1}}_{odd}$ remains (Lemma~\ref{lem:period}).
+
+\subsection{The Collatz function.}
+Formalizing the general structure of the modified Collatz graph described above, the nodes other than the root node are the functions $\FC(\cdot,s_1,\ldots,s_n)\colon p\mapsto\FC(p,s_1,\ldots,s_n)$:
+\begin{lemma}\label{lem:tree}
+Let $(p,s_1,\ldots,s_n)\in P_n$. Then
+\begin{enumerate}
+\item[(a)] $\FC(p,0)=\frac{2^{2(p+2)}-1}{3}$;
+\item[(b)] $\FC(p,s_1,\ldots,s_{n-1},s_n+1)=2\,\FC(p,s_1,\ldots,s_n)$;
+\item[(c)] if $s_{n-1}<s_n$, then $\FC(p,s_1,\ldots,s_n,s_n)=\frac{\FC(3p+q_{n+1},s_1,\ldots,s_n)-1}{3}$, where $q_{n+1}$ is given by \eqref{eq:q} for $k=n+1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is \eqref{eq:FCol} for $n=1$, $s_1=0$. In (b) the values $q_k$ do not change, as they do not depend on $s_n$, so only the numerator of \eqref{eq:FCol} doubles. In (c) the tuple $(s_1,\ldots,s_n,s_n)$ has the same $q_1,\ldots,q_n$ and, additionally, $q_{n+1}$; as $3^np+q_{n+1}3^{n-1}=3^{n-1}(3p+q_{n+1})$, both sides of (c) have the same leading power of $2$, while the sum in \eqref{eq:FCol} for the longer tuple has the additional term $3^n2^{s_n-s_n}=3^n$. Hence $3^{n+1}\FC(p,s_1,\ldots,s_n,s_n)=3^n\FC(3p+q_{n+1},s_1,\ldots,s_n)-3^n$.
+\end{proof}
+Thus the right child node of the root node is $\FC(\cdot,0)$, and the left child node of $\FC(\cdot,s_1,\ldots,s_n)$ is $\FC(\cdot,s_1,\ldots,s_n+1)$. Its right child node exists iff $s_{n-1}<s_n$, as the numbers of the node are odd if $s_{n-1}=s_n$ (Theorem~\ref{thm:sound}(a)); it is
+\[
+\FC(\cdot,s_1,\ldots,s_n,s_n)=\bigl(\phi_{q_{n+1}}\FC(\cdot,s_1,\ldots,s_n)-1\bigr)/3.
+\]
+The choice of $q_{n+1}$ is explained by the following two lemmas.
+\begin{lemma}\label{lem:div}
+For every $m\in{\mathbb{N}+1}$ we have $4^{3^{m-1}}-1=3^m l_m$ with $l_m\equiv1 \pmod 3$. Consequently, $\frac{4^{3^{m-1}x}-1}{3^m}$ is an integer congruent to $x$ modulo $3$ for every $x\in\mathbb{N}$.
+\end{lemma}
+\begin{proof}
+Induction on $m$: $l_1=1$, and if $4^{3^{m-1}}=1+3^ml_m$ then
+\[
+4^{3^m}-1=(1+3^ml_m)^3-1=3^{m+1}l_m\bigl(1+3^ml_m+3^{2m-1}l_m^2\bigr),
+\]
+so $l_{m+1}=l_m(1+3^ml_m+3^{2m-1}l_m^2)\equiv l_m\equiv1\pmod 3$. For the second claim let $A:=4^{3^{m-1}}$; then $\frac{A^x-1}{3^m}=l_m\sum_{j=0}^{x-1}A^j\equiv x \pmod 3$, as $A\equiv1\pmod 3$.
+\end{proof}
+\begin{lemma}[Period 3]\label{lem:period}
+Let $(0,s_1,\ldots,s_n)\in P_n$ and $\FC(0,s_1,\ldots,s_n)\in\mathbb{Z}$. Then for every $x\in\mathbb{N}$ the number $\FC(x,s_1,\ldots,s_n)$ is an integer and
+\[
+\FC(x,s_1,\ldots,s_n)\equiv \FC(0,s_1,\ldots,s_n)+(-1)^{s_n}x \pmod 3.
+\]
+In particular, $\FC(x,s_1,\ldots,s_n)\equiv 1\pmod 3$ if and only if $x\equiv q_{n+1}\pmod 3$, where $q_{n+1}$ is given by \eqref{eq:q} for $k=n+1$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:FCol}, $\FC(x,s_1,\ldots,s_n)-\FC(0,s_1,\ldots,s_n)=2^{s_n+2h_0}\,\frac{4^{3^{n-1}x}-1}{3^n}$, where $h_0:=q_1+\sum_{i=2}^nq_i3^{i-2}$. By Lemma~\ref{lem:div} the fraction is an integer $\equiv x$, and $2^{s_n+2h_0}\equiv(-1)^{s_n} \pmod 3$ as $2\equiv-1$. Hence $\FC(x,s_1,\ldots,s_n)\equiv1$ iff $x\equiv(-1)^{s_n}\bigl(1-\FC(0,s_1,\ldots,s_n)\bigr)\pmod 3$, and the right-hand side is $0$ if $\FC(0,s_1,\ldots,s_n)\equiv1$; $1$ if $\FC(0,s_1,\ldots,s_n)\equiv0$ and $s_n$ is even, or $\FC(0,s_1,\ldots,s_n)\equiv2$ and $s_n$ is odd; and $2$ otherwise --- which is \eqref{eq:q} for $k=n+1$.
+\end{proof}
+So the residues modulo $3$ of the numbers of a node repeat with period $3$ in $p$, and $\phi_{q_{n+1}}$ selects exactly the numbers $\equiv1 \pmod 3$ of the node. For a node with even numbers ($s_{n-1}<s_n$, see Theorem~\ref{thm:sound}) these are exactly the numbers $\equiv 4 \pmod 6$, i.e. those for which ${\Col^{-1}}_{odd}$ is defined; hence the right child node of Lemma~\ref{lem:tree}(c) consists of all defined values ${\Col^{-1}}_{odd}(v)$, as required.
+
+\section{Proof of the main result}\label{sec:proofs}
+
+\begin{theorem}\label{thm:sound}
+Let $(p,s_1,\ldots,s_n)\in P_n$, $c:=\FC(p,s_1,\ldots,s_n)$ and $h:=q_1+3^{n-1}p+\sum_{i=2}^n q_i3^{i-2}$. Then
+\begin{enumerate}
+\item[(a)] $c\in{\mathbb{N}+1}$, and $c$ is even if and only if $s_{n-1}<s_n$;
+\item[(b)] $\Col^{n+s_n}(c)=2^{2h}$, and $\Col^j(c)$ is not a power of $2$ for $0\le j<n+s_n$.
+\end{enumerate}
+In particular, $c$ reaches $1$ and $c$ is not a power of $2$.
+\end{theorem}
+\begin{proof}
+Induction on $n+s_n$, for all $p$ simultaneously. If $n+s_n=1$, then $n=1$, $s_1=0$, $h=p+2$, and by Lemmas~\ref{lem:even} and~\ref{lem:tree}(a), $c=\frac{2^{2h}-1}{3}\ge5$ is odd with $\Col(c)=2^{2h}$. Let $n+s_n>1$ and assume the theorem for all tuples with smaller $n+s_n$; in particular, as $(k-1)+s_{k-1}<n+s_n$, we have $\FC(0,s_1,\ldots,s_{k-1})\in{\mathbb{N}+1}$ for $2\le k\le n$, so $q_2,\ldots,q_n$ are well defined.
+
+\emph{Case $s_{n-1}<s_n$.} Then $(p,s_1,\ldots,s_n-1)\in P_n$, and $c':=\FC(p,s_1,\ldots,s_n-1)$ satisfies (a) and (b) with the same $h$ ($h$ does not depend on $s_n$). By Lemma~\ref{lem:tree}(b), $c=2c'$ is even, $\Col(c)=c'$ and $\Col^{n+s_n}(c)=\Col^{n+s_n-1}(c')=2^{2h}$; $c$ is not a power of $2$ since $c'$ is not.
+
+\emph{Case $s_{n-1}=s_n$}, so $n\ge2$. Let $p':=3p+q_n$. Then $(p',s_1,\ldots,s_{n-1})\in P_{n-1}$ with $(n-1)+s_{n-1}=n+s_n-1$, and $c':=\FC(p',s_1,\ldots,s_{n-1})$ satisfies (a) and (b) with $q_1+3^{n-2}p'+\sum_{i=2}^{n-1}q_i3^{i-2}=h$. As $s_{n-2}<s_{n-1}$, $c'$ is even. By the induction hypothesis $\FC(0,s_1,\ldots,s_{n-1})\in\mathbb{Z}$, so Lemma~\ref{lem:period} gives $c'\equiv1\pmod 3$, because $p'\equiv q_n$. Thus $c'\equiv4\pmod 6$, and $c'\ne4$ as $c'$ is not a power of $2$; hence by Lemma~\ref{lem:tree}(c), $c=\frac{c'-1}{3}\ge3$ is an odd integer. Then $\Col(c)=3c+1=c'$, so $\Col^{n+s_n}(c)=\Col^{(n-1)+s_{n-1}}(c')=2^{2h}$, and $c$ is not a power of $2$.
+
+In both cases $\Col^j(c)=\Col^{j-1}(c')$ is not a power of $2$ for $1\le j<n+s_n$.
+\end{proof}
+
+\begin{theorem}\label{thm:complete}
+Every $c\in{\mathbb{N}+1}$ that reaches $1$ and is not a power of $2$ equals $\FC(p,s_1,\ldots,s_n)$ for exactly one $n\in{\mathbb{N}+1}$ and one $(p,s_1,\ldots,s_n)\in P_n$.
+\end{theorem}
+\begin{proof}
+For such $c$ let $T(c):=\min\{t\in\mathbb{N}:\Col^t(c)\text{ is a power of }2\}\ge1$. By Theorem~\ref{thm:sound}(b), every representation $c=\FC(p,s_1,\ldots,s_n)$ has $n+s_n=T(c)$. We use induction on $T(c)$.
+
+\emph{Existence.} If $T(c)=1$, then $c$ is odd (otherwise $c=2\Col(c)$ would be a power of $2$), so $3c+1=2^a$, where $a$ is even by Lemma~\ref{lem:even} and $a\ge4$ as $c\ne1$; thus $c=\FC(\frac a2-2,0)$. If $T(c)>1$, then $c':=\Col(c)$ reaches $1$, is not a power of $2$, and $T(c')=T(c)-1$, so $c'=\FC(p',s_1,\ldots,s_n)$ by the induction hypothesis. If $c$ is even, then $c=2c'=\FC(p',s_1,\ldots,s_n+1)$ by Lemma~\ref{lem:tree}(b). If $c$ is odd, then $c'=3c+1$ is even, so $s_{n-1}<s_n$ by Theorem~\ref{thm:sound}(a), and $(p,s_1,\ldots,s_n,s_n)\in P_{n+1}$ for every $p\in\mathbb{N}$; moreover $c'\equiv1\pmod 3$, so $p'\equiv q_{n+1}\pmod 3$ by Lemma~\ref{lem:period} (its hypothesis $\FC(0,s_1,\ldots,s_n)\in\mathbb{Z}$ holds by Theorem~\ref{thm:sound}(a)), i.e. $p'=3p+q_{n+1}$ with $p\in\mathbb{N}$, and $\FC(p,s_1,\ldots,s_n,s_n)=\frac{c'-1}{3}=c$ by Lemma~\ref{lem:tree}(c).
+
+\emph{Uniqueness.} Let $c=\FC(p,s_1,\ldots,s_n)=\FC(\tilde p,\tilde s_1,\ldots,\tilde s_{\tilde n})$. If $c$ is even, then $s_{n-1}<s_n$ and $\tilde s_{\tilde n-1}<\tilde s_{\tilde n}$ by Theorem~\ref{thm:sound}(a), and by Lemma~\ref{lem:tree}(b) both tuples with the last entry decreased by $1$ represent $c/2$, where $T(c/2)=T(c)-1$; by the induction hypothesis they coincide, hence so do the original tuples. If $c$ is odd, then $s_{n-1}=s_n$ and $\tilde s_{\tilde n-1}=\tilde s_{\tilde n}$. If $n=1$ or $\tilde n=1$, then $T(c)=1$, so $n=\tilde n=1$, $s_1=\tilde s_1=0$ and $\frac{2^{2(p+2)}-1}{3}=\frac{2^{2(\tilde p+2)}-1}{3}$ gives $p=\tilde p$. Otherwise, by Lemma~\ref{lem:tree}(c), $3c+1=\FC(3p+q_n,s_1,\ldots,s_{n-1})=\FC(3\tilde p+\tilde q_{\tilde n},\tilde s_1,\ldots,\tilde s_{\tilde n-1})$ with $T(3c+1)=T(c)-1$, and the induction hypothesis gives $n=\tilde n$, $s_i=\tilde s_i$ for $i<n$ and $3p+q_n=3\tilde p+\tilde q_n$. As $q_n$ depends on $s_1,\ldots,s_{n-1}$ only, $q_n=\tilde q_n$, so $p=\tilde p$ and $s_n=s_{n-1}=\tilde s_{n-1}=\tilde s_n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If the Collatz conjecture holds, every $c\in{\mathbb{N}+1}$ that is not a power of $2$ reaches $1$ and is a value of $\FC$ by Theorem~\ref{thm:complete}. Conversely, if Conjecture~\ref{conjecture:CollatzFunction} holds, every such $c$ is a value of $\FC$ and reaches $1$ by Theorem~\ref{thm:sound}, while the powers of $2$ reach $1$ trivially. Uniqueness is part of Theorem~\ref{thm:complete}.
+\end{proof}
+
+\begin{remark}\label{rem:dlog}
+Let $(p,s_1,\ldots,s_n)\in P_n$. For $h\in\mathbb{N}$, the number $\bigl(2^{s_n+2h}-\sum_{i=0}^{n-1}3^i2^{s_n-s_i}\bigr)/3^n$ is an integer if and only if
+\[
+4^h\equiv\sum_{i=0}^{n-1}3^i2^{-s_i}\pmod{3^n}.
+\] As $4$ has order $3^{n-1}$ modulo $3^n$ (Lemma~\ref{lem:div}), this congruence determines $h$ modulo $3^{n-1}$, i.e. $h$ is a discrete logarithm, which is the source of the difficulty noted in~\cite[\S6]{Go}. The recurrence \eqref{eq:q} determines $h$ digit by digit instead of solving this congruence as a whole: it produces the lowest digits $q_2,\ldots,q_n$ of $h-2$ in base $3$ successively, much like the Pohlig--Hellman algorithm~\cite{PH}, and $q_k$ only requires the residue of $\FC(0,s_1,\ldots,s_{k-1})$ modulo $3$, which can be computed from the numerator of \eqref{eq:FCol} modulo $3^k$ by fast exponentiation.
+\end{remark}
+
+\begin{remark}\label{rem:checks}
+Lemmas~\ref{lem:even}--\ref{lem:period} and Theorems~\ref{thm:main}, \ref{thm:sound} and~\ref{thm:complete} have been formally verified in Lean~4~\cite{dMU} (version~4.36.0) with Mathlib~\cite{Mathlib} (tag \texttt{v4.36.0}), using only the standard axioms. The formalization is available at \url{https://github.com/IhorHandziuk/collatz-diophantine}.
+\end{remark}
+
+\section*{Acknowledgment}
+This paper is based on the author's bachelor's thesis at Taras Shevchenko National University of Kyiv in 2018. AI assistants, principally Claude Opus~5.5 (Anthropic) together with Claude Sonnet~5.5 and OpenAI's GPT-5.6 and GPT-6 models, were used between October and December 2026 to transform the author's handwritten notes into this manuscript, to establish the relation of the results to previous work, and to generate the Lean~4 formalization.
+
+\begin{thebibliography}{99}
+\bibitem{Am} J.~M.~Amig\'o, \emph{Representing the integers with powers of 2 and 3}, Acta Inform. \textbf{43} (2006), no.~5, 293--306, doi:10.1007/s00236-006-0021-0.
+\bibitem{AKN} {\c S}.~Andrei, M.~Kudlek and R.~{\c S}.~Niculescu, \emph{Some results on the Collatz problem}, Acta Inform. \textbf{37} (2000), no.~2, 145--160, doi:10.1007/s002360000039.
+\bibitem{Be} D.~J.~Bernstein, \emph{A non-iterative $2$-adic statement of the $3N+1$ conjecture}, Proc. Amer. Math. Soc. \textbf{121} (1994), no.~2, 405--408, doi:10.1090/S0002-9939-1994-1186982-9.
+\bibitem{BMS} R.~Blecksmith, M.~McCallum and J.~L.~Selfridge, \emph{$3$-smooth representations of integers}, Amer. Math. Monthly \textbf{105} (1998), no.~6, 529--543, doi:10.1080/00029890.1998.12004921.
+\bibitem{BS} C.~B\"ohm and G.~Sontacchi, \emph{On the existence of cycles of given length in integer sequences like $x_{n+1}=x_n/2$ if $x_n$ even, and $x_{n+1}=3x_n+1$ otherwise}, Atti Accad. Naz. Lincei Rend. Cl. Sci. Fis. Mat. Natur. (8) \textbf{64} (1978), no.~3, 260--264.
+\bibitem{Co} L.~Colussi, \emph{The convergence classes of Collatz function}, Theoret. Comput. Sci. \textbf{412} (2011), no.~39, 5409--5419, doi:10.1016/j.tcs.2011.05.056.
+\bibitem{Cr} R.~E.~Crandall, \emph{On the ``$3x+1$'' problem}, Math. Comp. \textbf{32} (1978), no.~144, 1281--1292, doi:10.1090/S0025-5718-1978-0480321-3.
+\bibitem{DP} J.-J.~Daudin and L.~Pierre, \emph{A simple proof of the Wirsching--Goodwin representation of integers connected to $1$ in the $3x+1$ problem}, preprint, arXiv:1801.07678 [math.NT] (2018).
+\bibitem{dMU} L.~de~Moura and S.~Ullrich, \emph{The Lean~4 theorem prover and programming language}, in: Automated Deduction -- CADE~28, Lecture Notes in Comput. Sci., vol.~12699, Springer, Cham, 2021, pp.~625--635, doi:10.1007/978-3-030-79876-5\_37.
+\bibitem{Go} J.~R.~Goodwin, \emph{The $3x+1$ problem and integer representations}, preprint, arXiv:1504.03040 [math.NT] (2015).
+\bibitem{La} J.~C.~Lagarias, \emph{The $3x+1$ problem and its generalizations}, Amer. Math. Monthly \textbf{92} (1985), no.~1, 3--23, doi:10.1080/00029890.1985.11971528.
+\bibitem{LaB1} J.~C.~Lagarias, \emph{The $3x+1$ problem: an annotated bibliography (1963--1999) (sorted by author)}, preprint, arXiv:math/0309224 (2003--2011).
+\bibitem{LaB2} J.~C.~Lagarias, \emph{The $3x+1$ problem: an annotated bibliography, II (2000--2009)}, preprint, arXiv:math/0608208 (2006--2012).
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, New York, 2020, pp.~367--381, doi:10.1145/3372885.3373824.
+\bibitem{PH} S.~C.~Pohlig and M.~E.~Hellman, \emph{An improved algorithm for computing logarithms over $\mathrm{GF}(p)$ and its cryptographic significance}, IEEE Trans. Inform. Theory \textbf{24} (1978), no.~1, 106--110, doi:10.1109/TIT.1978.1055817.
+\bibitem{Ta} T.~Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum Math. Pi \textbf{10} (2022), Paper No.~e12, 56~pp., doi:10.1017/fmp.2022.8.
+\bibitem{Wi96} G.~J.~Wirsching, \emph{On the combinatorial structure of $3N+1$ predecessor sets}, Discrete Math. \textbf{148} (1996), no.~1--3, 265--286, doi:10.1016/0012-365X(94)00243-C.
+\bibitem{Wi98} G.~J.~Wirsching, \emph{The dynamical system generated by the $3n+1$ function}, Lecture Notes in Math., vol.~1681, Springer-Verlag, Berlin, 1998, doi:10.1007/BFb0095985.
+\end{thebibliography}
+
+\end{document}
