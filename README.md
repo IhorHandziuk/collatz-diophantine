@@ -1,12 +1,16 @@
 # collatz-diophantine
 
 [![Lean verification](https://github.com/IhorHandziuk/collatz-diophantine/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/IhorHandziuk/collatz-diophantine/actions/workflows/lean-verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24944144.svg)](https://doi.org/10.5281/zenodo.24944144)
 
 Lean 4 formalization of the paper *The Collatz conjecture as an exponential Diophantine equation
 with a recursively defined exponent* by Ihor Handziuk
 (ORCID [0009-0003-4846-0022](https://orcid.org/0009-0003-4846-0022)). The paper is in
 [`paper/`](paper): [PDF](paper/handziuk-collatz-diophantine.pdf),
-[LaTeX source](paper/handziuk-collatz-diophantine.tex).
+[LaTeX source](paper/handziuk-collatz-diophantine.tex). It is also on Zenodo,
+[doi:10.5281/zenodo.24944620](https://doi.org/10.5281/zenodo.24944620), where this repository is
+archived as well, [doi:10.5281/zenodo.24944144](https://doi.org/10.5281/zenodo.24944144) (all
+versions).
 
 The paper defines a function `F_Col` by an explicit formula in powers of 2 and 3 whose exponent is
 given by a recurrence on residues modulo 3. It proves that `F_Col` returns a positive integer that
